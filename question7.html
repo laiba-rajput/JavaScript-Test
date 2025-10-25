@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+   <script>
+     var roll_me = 1001;
+     var name = "Laiba Zoya";
+     var email = "laibazoya@gmail.com";
+     var english = 56;
+     var urdu = 43;
+     var math = 76;
+     var total = english + urdu + math;
+     var maxMarks = 300;
+     var percentage = (total / maxMarks) * 100;
+
+     document.write("<span>Roll No: " + roll_me + "</span>" + "</br>" +
+                    "<span>Student Name: " + name + "</span>" +  "</br>" +
+                    "<span>Email: " + email + "</span>" + "</br>" +
+                    "<span>English Marks: " + english + "</span>" + "</br>" +
+                    "<span>Urdu Marks: " + urdu + "</span>" + "</br>" +
+                    "<span>Math Marks: " + math + "</span>" + "</br>" +
+                    "<span>Total Marks: " + total + "</span>" + "</br>" +
+                    "<span>Percentage: " + percentage.toFixed(2) + "%</span>" + "</br>" 
+     );
+   </script>
+
+</body>
+</html>
