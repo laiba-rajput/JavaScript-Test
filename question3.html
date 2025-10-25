@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result Sheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Result Sheet</h2>
+
+    <label for="name">Student Name:</label>
+    <input type="text" id="name" placeholder="Enter student name">
+
+    <label>English Marks:</label>
+    <input type="number" id="eng" placeholder="Enter English marks">
+
+    <label>Math Marks:</label>
+    <input type="number" id="math" placeholder="Enter Math marks">
+
+    <label>Science Marks:</label>
+    <input type="number" id="sci" placeholder="Enter Science marks">
+
+    <button onclick="calculateResult()">Show Result</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      let name = document.getElementById("name").value;
+      let eng = parseFloat(document.getElementById("eng").value);
+      let math = parseFloat(document.getElementById("math").value);
+      let sci = parseFloat(document.getElementById("sci").value);
+
+      if (isNaN(eng) || isNaN(math) || isNaN(sci) || name.trim() === "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let total = eng + math + sci;
+      let percentage = (total / 300) * 100;
+
+      let status = percentage >= 40 ? 
+        `<span class='pass'>Pass</span>` : 
+        `<span class='fail'>Fail</span>`;
+
+      document.getElementById("output").innerHTML = `
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Total Marks:</strong> ${total} / 300</p>
+        <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+        <p><strong>Result:</strong> ${status}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

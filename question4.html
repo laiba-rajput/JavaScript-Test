@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>ORDER NOW</h1>
+    <form action="">
+        <input type="text" placeholder="Enter costomer name">
+        <br><br>
+        <input type="text" placeholder="Enter costomer contect number">
+        <br><br>
+        <input type="text" placeholder="Product name" id="product">
+        <br><br>
+        <input type="text" placeholder="product price" id="price">
+        <br><br>
+        <input type="text" placeholder="product order quantity" id="quantity">
+        <br><br>
+        <button type="submit" onclick="bill()">PLACE ORDER</button>
+    </form>
+    <script>
+     function bill(){
+     var product_name = document.getElementById("product").valu;  
+     var price = document.getElementById("price").value;
+     var quantity = document.getElementById("quantity").value; 
+     var total_bill = price*quantity
+     alert("THANKU FOR SHOPPING \n product_name:"+product+ "\n  price:"+price+ 
+     "\n your total bill is:" +total_bill);
+     }   
+    </script>
+</body>
+</html>

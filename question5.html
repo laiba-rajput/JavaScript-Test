@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Sheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #888;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007BFF;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 5px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result-box {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 15px;
+    }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Result Sheet</h2>
+
+    <label><b>Student Name:</b></label>
+    <input type="text" id="name" placeholder="Enter student name">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Max Marks</th>
+          <th>Obtained Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>English</td>
+          <td>100</td>
+          <td><input type="number" id="eng" min="0" max="100"></td>
+        </tr>
+        <tr>
+          <td>Math</td>
+          <td>100</td>
+          <td><input type="number" id="math" min="0" max="100"></td>
+        </tr>
+        <tr>
+          <td>Science</td>
+          <td>100</td>
+          <td><input type="number" id="sci" min="0" max="100"></td>
+        </tr>
+        <tr>
+          <td>Computer</td>
+          <td>100</td>
+          <td><input type="number" id="comp" min="0" max="100"></td>
+        </tr>
+        <tr>
+          <td>Urdu</td>
+          <td>100</td>
+          <td><input type="number" id="urdu" min="0" max="100"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button onclick="calculateResult()">Show Result</button>
+
+    <div class="result-box" id="output"></div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      let name = document.getElementById("name").value.trim();
+      let eng = parseFloat(document.getElementById("eng").value) || 0;
+      let math = parseFloat(document.getElementById("math").value) || 0;
+      let sci = parseFloat(document.getElementById("sci").value) || 0;
+      let comp = parseFloat(document.getElementById("comp").value) || 0;
+      let urdu = parseFloat(document.getElementById("urdu").value) || 0;
+
+      if (name === "") {
+        alert("Please enter student name!");
+        return;
+      }
+
+      let total = eng + math + sci + comp + urdu;
+      let percentage = (total / 500) * 100;
+
+      let grade = "";
+      if (percentage >= 80) grade = "A+";
+      else if (percentage >= 70) grade = "A";
+      else if (percentage >= 60) grade = "B";
+      else if (percentage >= 50) grade = "C";
+      else if (percentage >= 40) grade = "D";
+      else grade = "F";
+
+      let status = (percentage >= 40) 
+        ? `<span class='pass'>PASS</span>` 
+        : `<span class='fail'>FAIL</span>`;
+
+      document.getElementById("output").innerHTML = `
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Total Marks:</b> ${total} / 500</p>
+        <p><b>Percentage:</b> ${percentage.toFixed(2)}%</p>
+        <p><b>Grade:</b> ${grade}</p>
+        <p><b>Result:</b> ${status}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
